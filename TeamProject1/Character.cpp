@@ -1,9 +1,9 @@
-#include "Character.h"
+ï»¿#include "Character.h"
 #include <iostream>
 #include "Inventory.h"
 using namespace std;
 
-Character::Character(string name) // »ıÁ¤ÀÚ Á¤ÀÇ
+Character::Character(string name) // ìƒì •ì ì •ì˜
 {
 	this->name = name;
 	this->level = 1;
@@ -24,7 +24,7 @@ Character* Character::GetInstance(string name)
 }
 Character* Character::instance = nullptr;
 
-void Character::LevelUp() // ·¹º§¾÷ ÇÒ °æ¿ì ´É·ÂÄ¡ »ó½Â ¹× Ã¼·Â 100% È¸º¹
+void Character::LevelUp() // ë ˆë²¨ì—… í•  ê²½ìš° ëŠ¥ë ¥ì¹˜ ìƒìŠ¹ ë° ì²´ë ¥ 100% íšŒë³µ
 {
 	if (level < 10)
 	{
@@ -36,53 +36,53 @@ void Character::LevelUp() // ·¹º§¾÷ ÇÒ °æ¿ì ´É·ÂÄ¡ »ó½Â ¹× Ã¼·Â 100% È¸º¹
 			this->attack += (level * 5);
 			this->experience = 0;
 
-			cout << "ÃàÇÏÇÕ´Ï´Ù. ·¹º§¾÷ÇÏ¿´½À´Ï´Ù! ÇöÀç ·¹º§ : " << level << endl;
+			cout << "ì¶•í•˜í•©ë‹ˆë‹¤. ë ˆë²¨ì—…í•˜ì˜€ìŠµë‹ˆë‹¤! í˜„ì¬ ë ˆë²¨ : " << level << endl;
 		}
 	}
 	else
 	{
 		this->experience = 0;
-		cout << "ÃÖ´ë ·¹º§¿¡ µµ´ŞÇß½À´Ï´Ù." << '\n';
+		cout << "ìµœëŒ€ ë ˆë²¨ì— ë„ë‹¬í–ˆìŠµë‹ˆë‹¤." << '\n';
 	}
 
 }
 
-void Character::TakeDamage(int damage) // Ä³¸¯ÅÍ°¡ µ¥¹ÌÁö ¹Ş´Â ÇÔ¼ö
+void Character::TakeDamage(int damage) // ìºë¦­í„°ê°€ ë°ë¯¸ì§€ ë°›ëŠ” í•¨ìˆ˜
 {
-	if (damage <= 0) // À½¼ö µ¥¹ÌÁö ¹æÁö
+	if (damage <= 0) // ìŒìˆ˜ ë°ë¯¸ì§€ ë°©ì§€
 	{
 		return;
 	}
-	// µ¥¹ÌÁö Àû¿ë
+	// ë°ë¯¸ì§€ ì ìš©
 	HP -= damage;
 }
 
-bool Character::IsDead() // »ç¸Á ¿©ºÎ È®ÀÎÀ» À§ÇÑ ÇÔ¼ö
+bool Character::IsDead() // ì‚¬ë§ ì—¬ë¶€ í™•ì¸ì„ ìœ„í•œ í•¨ìˆ˜
 {
 	if (HP <= 0)
 	{
 		HP = 0;
-		return true; // »ç¸Á½Ã Æ®·ç
+		return true; // ì‚¬ë§ì‹œ íŠ¸ë£¨
 	}
 	else
 	{
-		return false; // »ıÁ¸½Ã Æú½º
+		return false; // ìƒì¡´ì‹œ í´ìŠ¤
 	}
 }
 
-void Character::DisplayStatus() // Ä³¸¯ÅÍ »óÅÂ
+void Character::DisplayStatus() // ìºë¦­í„° ìƒíƒœ
 {
 	cout << "---------Statsus---------" << '\n';
-	cout << " ÀÌ¸§ : " << name << '\n';
+	cout << " ì´ë¦„ : " << name << '\n';
 	cout << "Lv. : " << level << '\n';
-	cout << "HP / ÃÖ´ëHP : / " << HP << " / " << maxHP << '\n';
-	cout << "°ø°İ·Â : " << attack << '\n';
-	cout << "°æÇèÄ¡ : " << experience << '\n';
-	cout << "º¸À¯ °ñµå : " << gold << '\n';
+	cout << "HP / ìµœëŒ€HP : / " << HP << " / " << maxHP << '\n';
+	cout << "ê³µê²©ë ¥ : " << attack << '\n';
+	cout << "ê²½í—˜ì¹˜ : " << experience << '\n';
+	cout << "ë³´ìœ  ê³¨ë“œ : " << gold << '\n';
 	cout << "=========================" << '\n';
 }
 
-// getter ÇÔ¼ö
+// getter í•¨ìˆ˜
 string Character::GetName()
 {
 	return name;
@@ -123,7 +123,7 @@ Inventory* Character::GetInventory() const
 	return this->INV;
 }
 
-//setter ÇÔ¼ö
+//setter í•¨ìˆ˜
 void Character::SetName(string name)
 {
 	this->name = name;
@@ -148,15 +148,15 @@ void Character::SetAttack(int attack)
 	this->attack = attack;
 }
 
-void Character::SetExprience(int experience)
+void Character::SetExperience(int experience)
 {
-	this->experience += experience; // °æÇèÄ¡ ´©Àû
+	this->experience += experience; // ê²½í—˜ì¹˜ ëˆ„ì 
 	LevelUp();
 }
 
 void Character::SetGold(int gold)
 {
-	this->gold += gold; // °ñµå ´©Àû, »óÇ° ±¸¸Å ½Ã À½¼ö·Î °ñµå Â÷°¨
+	this->gold += gold; // ê³¨ë“œ ëˆ„ì , ìƒí’ˆ êµ¬ë§¤ ì‹œ ìŒìˆ˜ë¡œ ê³¨ë“œ ì°¨ê°
 }
 
 void Character::SetInventory(Inventory* invnetory) {

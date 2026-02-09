@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 #include <vector>
 using namespace std;
@@ -21,8 +21,8 @@ private:
 
 public:
 
-	Character(const Character&) = delete; //º¹»ç »ı¼ºÀÚ »èÁ¦ÇÏ¿© º¹»ç ¹æÁö
-	Character& operator=(const Character&) = delete; //´ëÀÔ ¿¬»êÀÚ »èÁ¦ÇÏ¿© ´ëÀÔ ¹æÁö
+	Character(const Character&) = delete; //ë³µì‚¬ ìƒì„±ì ì‚­ì œí•˜ì—¬ ë³µì‚¬ ë°©ì§€
+	Character& operator=(const Character&) = delete; //ëŒ€ì… ì—°ì‚°ì ì‚­ì œí•˜ì—¬ ëŒ€ì… ë°©ì§€
 
 	static Character* GetInstance(string = "");
 	void DisplayStatus();
@@ -46,7 +46,7 @@ public:
 	void SetHP(int HP);
 	void SetMaxHP(int maxHP);
 	void SetAttack(int attack);
-	void SetExprience(int experience);
+	void SetExperience(int experience);
 	void SetGold(int gold);
 	void SetInventory(Inventory* inventory);
 };
